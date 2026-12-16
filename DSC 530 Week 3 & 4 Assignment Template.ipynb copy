@@ -1,0 +1,1543 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "XZp4Be3z4eJA"
+   },
+   "source": [
+    "DSC530-T302 Data Exploration and Analysis (2263-1)\n",
+    "Week 3 + 4\n",
+    "Micah Cohen"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "W58yhTdztMCt"
+   },
+   "source": [
+    "# Chapter 1, Exercise 4"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 137,
+     "status": "ok",
+     "timestamp": 1730912064903,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "y7SezWOd6CiF"
+   },
+   "outputs": [],
+   "source": [
+    "import random\n",
+    "\n",
+    "random.seed(0)\n",
+    "salaries = [round(random.random()*1000000, -3) for _ in range(100)]\n",
+    "#build random data sampling"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "MdOIcbCHaBw1"
+   },
+   "source": [
+    "## Chapter 1, Exercise 5"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 8,
+     "status": "ok",
+     "timestamp": 1730912065095,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "KtMDgGXH-Kzp"
+   },
+   "outputs": [],
+   "source": [
+    "#introduce libraries\n",
+    "import numpy as np\n",
+    "import pandas as pd\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/",
+     "height": 0
+    },
+    "executionInfo": {
+     "elapsed": 7,
+     "status": "ok",
+     "timestamp": 1730912065095,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "whF42naK7J0Q",
+    "outputId": "ee9a10d1-d3e0-4e27-ad6c-2b252b850134",
+    "scrolled": true
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "585690.0"
+      ]
+     },
+     "execution_count": 5,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "#use numpy's built in tool\n",
+    "np.mean(salaries)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 71,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/",
+     "height": 0
+    },
+    "executionInfo": {
+     "elapsed": 6,
+     "status": "ok",
+     "timestamp": 1730912065095,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "r5k88RGu-5_9",
+    "outputId": "30aaa949-dc4a-40a6-f20d-6dcbb313cb43"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "585690.0"
+      ]
+     },
+     "execution_count": 71,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "import statistics\n",
+    "#use stat tool\n",
+    "statistics.mean(salaries)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 72,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/",
+     "height": 0
+    },
+    "executionInfo": {
+     "elapsed": 5,
+     "status": "ok",
+     "timestamp": 1730912065095,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "Pu2j7DMrAdYC",
+    "outputId": "eb9098cb-1100-4f9b-b0a6-e6793077d3bc"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "585690.0"
+      ]
+     },
+     "execution_count": 72,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "#convert the list to a Series, otherwise it will gives an error\n",
+    "salaries_series = pd.Series(salaries)\n",
+    "salaries_series.mean()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 73,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/",
+     "height": 0
+    },
+    "executionInfo": {
+     "elapsed": 4,
+     "status": "ok",
+     "timestamp": 1730912065095,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "Kj1-5GzHBLoH",
+    "outputId": "d422e5ad-d654-457d-b078-2803fd9120e4"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "585690.0"
+      ]
+     },
+     "execution_count": 73,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Using SciPy Statistics tools\n",
+    "from scipy import stats\n",
+    "stats.tmean(salaries)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 3,
+     "status": "ok",
+     "timestamp": 1730912065095,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "a_J7K9DiZta7"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "589000.0"
+      ]
+     },
+     "execution_count": 6,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "np.median(salaries)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 2,
+     "status": "ok",
+     "timestamp": 1730912065095,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "3XoPEbUSC59O"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "589000.0"
+      ]
+     },
+     "execution_count": 7,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "import statistics # no need to re-run this after import\n",
+    "# You have to import this standard library before using its mean function\n",
+    "statistics.median(salaries)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 2,
+     "status": "ok",
+     "timestamp": 1730912065095,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "eUxHtJpaZwb6"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "The mode is: 477000.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "values, counts = np.unique(salaries, return_counts=True)\n",
+    "#there is no mode tool\n",
+    "#count how many of each value\n",
+    "index = np.argmax(counts)\n",
+    "mode = values[index]\n",
+    "#most common result\n",
+    "print(f\"The mode is: {mode}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 2,
+     "status": "ok",
+     "timestamp": 1730912065095,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "5us8aS3tDRgo"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "477000.0"
+      ]
+     },
+     "execution_count": 13,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "import statistics # use tool\n",
+    "statistics.mode(salaries)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 26,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 2,
+     "status": "ok",
+     "timestamp": 1730912065095,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "2nk3H2vnZyYG"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Sample Variance: 70664054444.44444\n"
+     ]
+    }
+   ],
+   "source": [
+    "sample_var = np.var(salaries, ddof=1)\n",
+    "print(f\"Sample Variance: {sample_var}\")\n",
+    "#by using ddof=1 the results are much less biased"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 2,
+     "status": "ok",
+     "timestamp": 1730912065095,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "Kes7bKC6DpHy"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Sample Variance: 70664054444.44444\n"
+     ]
+    }
+   ],
+   "source": [
+    "s_var = statistics.variance(salaries)\n",
+    "print(f\"Sample Variance: {s_var}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 27,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 149,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "VmQlqzmcDry7"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Sample Standard Deviation: 265827.11382484\n"
+     ]
+    }
+   ],
+   "source": [
+    "sample_std = np.std(salaries, ddof=1)\n",
+    "print(f\"Sample Standard Deviation: {sample_std}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 28,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 7,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "5nY4bBZbDr1-"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Sample Standard Deviation: 265827.11382484\n"
+     ]
+    }
+   ],
+   "source": [
+    "sample_std = statistics.stdev(salaries)\n",
+    "print(f\"Sample Standard Deviation: {sample_std}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "pC7NFyYraBw2"
+   },
+   "source": [
+    "## Chapter 1, Exercise 6"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 30,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 7,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "bv2g0VJVaBw2"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "The range is: 995000.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "stat_range = max(salaries) - min(salaries)\n",
+    "print(f\"The range is: {stat_range}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 32,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 7,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "dHKWpNtRE4QX"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Coefficient of Variation: 45.38699889443903%\n"
+     ]
+    }
+   ],
+   "source": [
+    "cv_result = (statistics.stdev(salaries) / statistics.mean(salaries)) * 100\n",
+    "print(f\"Coefficient of Variation: {cv_result}%\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 40,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 7,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "4PN_NYNL5s0g"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      " 421750.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "#find values needed for calculation\n",
+    "q1, median, q3 = statistics.quantiles(salaries, n=4)\n",
+    "iqr = q3 - q1\n",
+    "#calculcation to find iqr\n",
+    "print(f\" {iqr}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 38,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 7,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "5x6rbXPxaBw4"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Quartile Coefficient of Dispersion: 0.34491923941934166\n"
+     ]
+    }
+   ],
+   "source": [
+    "\n",
+    "q1, median, q3 = statistics.quantiles(salaries, n=4)\n",
+    "qcd = (q3 - q1) / (q3 + q1)\n",
+    "print(f\"Quartile Coefficient of Dispersion: {qcd}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "Tn0nOQb_9JDn"
+   },
+   "source": [
+    "## Chapter 1, Exercise 7"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 47,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 6,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "xmr4QDdpL39a"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[-0.8472361809045226, -0.7608040201005025, -0.4221105527638191, -0.2592964824120603, -0.5125628140703518, -0.40603015075376886, -0.7869346733668342, -0.3035175879396985, -0.47839195979899496, -0.5849246231155779, -0.9115577889447236, -0.5065326633165829, -0.28241206030150756, -0.7587939698492462, -0.6201005025125628, -0.25125628140703515, -0.91356783919598, -0.9869346733668342, -0.8130653266331658, -0.9055276381909547, -0.31055276381909547, -0.7326633165829146, -0.9025125628140703, -0.6864321608040201, -0.4733668341708543, -0.10050251256281408, -0.43517587939698493, -0.6130653266331658, -0.9165829145728643, -0.9708542713567839, -0.47839195979899496, -0.8683417085427135, -0.26030150753768844, -0.8080402010050252, -0.5507537688442211, -0.01306532663316583, -0.7226130653266332, -0.4, -0.828140703517588, -0.6703517587939698, -0.0, -0.49547738693467336, -0.871356783919598, -0.2442211055276382, -0.3256281407035176, -0.8733668341708543, -0.19095477386934673, -0.5698492462311557, -0.23919597989949748, -0.9718592964824121, -0.8060301507537688, -0.4492462311557789, -0.07939698492462312, -0.32060301507537686, -0.5095477386934674, -0.9366834170854271, -0.10854271356783919, -0.5527638190954773, -0.7095477386934673, -0.5487437185929648, -0.8170854271356784, -0.5417085427135678, -0.9678391959798995, -0.6050251256281407, -0.5899497487437186, -0.4462311557788945, -0.5979899497487438, -0.385929648241206, -0.5778894472361809, -0.2904522613065327, -0.18894472361809045, -0.18693467336683417, -0.6150753768844222, -0.6592964824120603, -0.47839195979899496, -0.08944723618090453, -0.7608040201005025, -0.8804020100502512, -0.9266331658291457, -0.8452261306532663, -0.9015075376884422, -0.9266331658291457, -0.542713567839196, -0.39195979899497485, -0.7075376884422111, -0.27638190954773867, -0.8150753768844221, -0.8522613065326633, -0.8984924623115578, -0.5919597989949749, -0.9537688442211055, -0.5819095477386935, -0.45226130653266333, -0.6623115577889447, -1.0, -0.9206030150753769, -0.7959798994974875, -0.0814070351758794, -0.6150753768844222, -0.48743718592964824]\n"
+     ]
+    }
+   ],
+   "source": [
+    "\n",
+    "salary_range = min(salaries) - max(salaries)\n",
+    "#set names first\n",
+    "min_max_scaled = [(x - min_salary) / salary_range for x in salaries]\n",
+    "print(f\"{min_max_scaled}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "iCBJyFsOL3iY"
+   },
+   "source": [
+    "Exercise 7(b) Standardizing"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 52,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 6,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "vRVdK9dAaBw5"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[0.9717217942267801, 0.6482032533127501, -0.6195380058503674, -1.228956652688424, -0.28097209094033604, -0.6797275018343729, 0.7460111842867592, -1.0634355387324086, -0.40887476990634786, -0.010119359012310937, 1.2124797781628023, -0.3035431519343381, -1.142434252211416, 0.6406795663147493, 0.12154516345270126, -1.2590514006804265, 1.220003465160803, 1.4946180405878284, 0.8438191152607681, 1.1899087171688003, -1.037102634239406, 0.5428716353407403, 1.178623186671799, 0.36982683438672426, -0.4276839874013496, -1.8233279255304788, -0.5706340403633628, 0.09521225895969881, 1.2312889956578041, 1.434428544603823, -0.40887476990634786, 1.0507205077057873, -1.2251948091894236, 0.8250098977657664, -0.1380220379783228, -2.150608309943509, 0.5052532003507368, -0.7022985628283751, 0.9002467677457734, 0.3096373384027187, -2.199512275430514, -0.34492343042334195, 1.0620060382027885, -1.285384305173429, -0.9806749817544008, 1.0695297252007891, -1.4847620106204475, -0.06654701149731616, -1.304193522668431, 1.4381903881028233, 0.8174862107677657, -0.517968231377358, -1.9023266390094862, -0.9994841992494026, -0.2922576214373371, 1.3065258656378111, -1.7932331775384762, -0.1304983509803221, 0.4563492348637323, -0.14554572497632348, 0.8588664892567696, -0.17187862946932592, 1.4231430141068218, 0.06511751096769604, 0.008689858482690806, -0.529253761874359, 0.038784606474693596, -0.7549643718143799, -0.03645226350531338, -1.112339504219413, -1.4922856976184482, -1.4998093846164489, 0.10273594595769951, 0.26825705991371485, -0.40887476990634786, -1.8647082040194827, 0.6482032533127501, 1.0958626296937914, 1.2689074306478076, 0.9641981072287793, 1.1748613431727988, 1.2689074306478076, -0.16811678597032556, -0.7323933108203778, 0.4488255478657316, -1.165005313205418, 0.8513428022587689, 0.9905310117217818, 1.1635758126757978, 0.016213545480691503, 1.370477205120817, -0.02140488950931198, -0.5066827008803569, 0.2795425904107159, 1.543522006074833, 1.2463363696538055, 0.7798677757777622, -1.8948029520114855, 0.10273594595769951, -0.37501817841534474]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Refer to the Scaling data section of your reading in Chapter 1 of Hands-on Data Analysis with Pandas\n",
+    "# You can calculate this value by following the formula in the textbook or see the example in the solution\n",
+    "# You can also test out the z-score method in Scipy Stats (2D array is needed)\n",
+    "# Your solution\n",
+    "\n",
+    "from statistics import mean, stdev\n",
+    "\n",
+    "mean_salary, std_salary = mean(salaries), stdev(salaries)\n",
+    "#set names first\n",
+    "standardized = [(x - mean_salary) / std_salary for x in salaries]\n",
+    "print(f\"{standardized}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "GwpcBvyq427F"
+   },
+   "source": [
+    "## Chapter 1, Exercise 8"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 56,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/",
+     "height": 0
+    },
+    "executionInfo": {
+     "elapsed": 6,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "UE_E0xiBUiKi",
+    "outputId": "c1a05b24-fc59-484c-8726-2983b464f595"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "array([[0.84723618],\n",
+       "       [0.76080402],\n",
+       "       [0.42211055],\n",
+       "       [0.25929648],\n",
+       "       [0.51256281],\n",
+       "       [0.40603015],\n",
+       "       [0.78693467],\n",
+       "       [0.30351759],\n",
+       "       [0.47839196],\n",
+       "       [0.58492462]])"
+      ]
+     },
+     "execution_count": 56,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# If you did not setup a scaled data or standardized data with z-score approach, you can use the following codes.\n",
+    "# Scaled data aka normalized data\n",
+    "from sklearn.preprocessing import MinMaxScaler\n",
+    "# Make an array of salaries\n",
+    "salaries_array = np.array(salaries)\n",
+    "# Reshape the data to 2D (one feature)\n",
+    "salaries_2d = salaries_array.reshape(-1, 1)\n",
+    "# Scaled the data\n",
+    "scaler = MinMaxScaler()\n",
+    "scaler.fit(salaries_2d)\n",
+    "# Optionally, transform the data. scaled_salaries in the scaled data for use in next step\n",
+    "scaled_salaries = scaler.transform(salaries_2d)\n",
+    "# Preview the first 10 values. Noticed the double [] that shows the 2D shape\n",
+    "scaled_salaries[:10]\n",
+    "# This will print the shape if you would like to check\n",
+    "# scaled_salaries.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 89,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/",
+     "height": 0
+    },
+    "executionInfo": {
+     "elapsed": 6,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "L_GSj2r49m_j",
+    "outputId": "23a7f434-62f5-4fb9-c4f3-f67a6bb342d2"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "array([ 0.97661715,  0.65146878, -0.62265912, -1.23514791, -0.28238758,\n",
+       "       -0.68315184,  0.74976945, -1.06879293, -0.41093461, -0.01017034])"
+      ]
+     },
+     "execution_count": 89,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Standardized version of the salary data (z-score)\n",
+    "from scipy import stats\n",
+    "# Assign a new variable `standardized_salary` to store the standarized data\n",
+    "standardized_salary = stats.zscore(salaries_array)\n",
+    "# Preview the first 10 values. This is a 1 dimension object\n",
+    "standardized_salary[:10]\n",
+    "# This will print the shape if you would like to check\n",
+    "# standardized_salary.shape"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "ADXhJZDbUSSf"
+   },
+   "source": [
+    "Exercise 8(a) The covariance between the standardized and normalized data"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 90,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/",
+     "height": 0
+    },
+    "executionInfo": {
+     "elapsed": 5,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "ALXqzgFH42LS",
+    "outputId": "1e16b4f8-221b-4093-aeee-847c2e30b281"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[[0.07137603 0.26850885]\n",
+      " [0.26850885 1.01010101]]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Covariance can be calculated with numpy\n",
+    "# When the (normalized) scaled_salaries varaible was created, it was created as a 2D array.\n",
+    "# We will have to 'flatten' it to match the shape of the standardized_salary before calculation.\n",
+    "scaled_salaries = np.array(scaled_salaries).flatten()\n",
+    "\n",
+    "# Now calculate the covariance\n",
+    "cov_calculated = np.cov(scaled_salaries, standardized_salary)\n",
+    "print(cov_calculated)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "cKFbk4lF_cnI"
+   },
+   "source": [
+    "Note: How to interpret this output? The covariance function produce a 2X2 covariance matrix, the off-diagonal elements present the covariance of the 2 sets of values. Therefore 0.2685 is the output for intrepretation. Since the covariance estimate is positive, it indicates a positive relationship (moving in the same direction), and we don't know how \"strong\" this relationship and therefore correlation will help us understand this better."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 91,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/",
+     "height": 0
+    },
+    "executionInfo": {
+     "elapsed": 4,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "jROQX8JYaczQ",
+    "outputId": "d022ba01-4f47-4155-db69-a59b58354925"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "0.2685088459449036"
+      ]
+     },
+     "execution_count": 91,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Example 2 for covariance calculation\n",
+    "# Covariance can be calculated with statistics module\n",
+    "statistics.covariance(scaled_salaries, standardized_salary)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "05ZbMdETUWjH"
+   },
+   "source": [
+    "Exercise 8(b) The Pearson correlation coefficient between the standardized and normalized data (this is actually 1, but due to rounding along the way, the result will be slightly less)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 92,
+   "metadata": {
+    "colab": {
+     "base_uri": "https://localhost:8080/",
+     "height": 0
+    },
+    "executionInfo": {
+     "elapsed": 4,
+     "status": "ok",
+     "timestamp": 1730912065242,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "O4_QZQSiUWti",
+    "outputId": "59c9ee1d-b25a-4762-eef8-b5fd1304b0b9"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "1.0"
+      ]
+     },
+     "execution_count": 92,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# Correlation can be calculated with statistics module\n",
+    "statistics.correlation(scaled_salaries, standardized_salary)\n",
+    "# The result is 1 because we are checking relationship of the same data in different format."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "cFwZeqeNFmEF"
+   },
+   "source": [
+    "Note. Getting a correlation of 1 is often very rare, but in this case, we are basically using the same raw data and simply normalized it (force values to 0,1 range) or standardized it (force the data to centered around zero and then deviate from zero) to put it on a common scale. It will not change the strength or direction of the relationship between 2 variables."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "5fRAYGUiYR-Y"
+   },
+   "source": [
+    "# Chapter 2"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "1FRq1jddLGOu"
+   },
+   "source": [
+    "## Chapter 2, Exercise 1"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "JQby6KH3ZKFD"
+   },
+   "source": [
+    "Find the 95th percentile of earthquake magnitude in Japan using the mb magnitude type."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 135,
+     "status": "ok",
+     "timestamp": 1730912065374,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "qnJTCJfWLPp8"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "4.9"
+      ]
+     },
+     "execution_count": 12,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df = pd.read_csv('/Users/micahcohen/PyCharmMiscProject/miniconda3/envs/book_env/Hands-On-Data-Analysis-with-Pandas-2nd-edition-master/ch_02/data/parsed.csv')\n",
+    "\n",
+    "#read file\n",
+    "df[\n",
+    "    (df.parsed_place == 'Japan') & (df.magType == 'mb')\n",
+    "].mag.quantile(0.95)\n",
+    "#find value that fits given parameters"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "48KRPKXPLP0l"
+   },
+   "source": [
+    "## Chapter 2, Exercise 2"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "ufEtJ-4MZNX1"
+   },
+   "source": [
+    "Find the percentage of earthquakes in Indonesia that were coupled with tsunamis."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 64,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 3,
+     "status": "ok",
+     "timestamp": 1730912065374,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "rZU8KoZvLP77"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "23.13%\n"
+     ]
+    }
+   ],
+   "source": [
+    "total_indo = len(df[df.parsed_place == 'Indonesia'])\n",
+    "#count total\n",
+    "tsunami_indo = len(df[(df.parsed_place == 'Indonesia') & (df.tsunami == 1)])\n",
+    "#count total with both\n",
+    "percentage = (tsunami_indo / total_indo) * 100\n",
+    "print(f\"{percentage:.2f}%\")\n",
+    "#find percentage"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "u-NBh4nRLQEv"
+   },
+   "source": [
+    "## Chapter 2, Exercise 3"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "_-WStuWaZQMO"
+   },
+   "source": [
+    "Calculate summary statistics for earthquakes in Nevada."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 65,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 2,
+     "status": "ok",
+     "timestamp": 1730912065374,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "igev2V45LQL1"
+   },
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>cdi</th>\n",
+       "      <th>dmin</th>\n",
+       "      <th>felt</th>\n",
+       "      <th>gap</th>\n",
+       "      <th>mag</th>\n",
+       "      <th>mmi</th>\n",
+       "      <th>nst</th>\n",
+       "      <th>rms</th>\n",
+       "      <th>sig</th>\n",
+       "      <th>time</th>\n",
+       "      <th>tsunami</th>\n",
+       "      <th>tz</th>\n",
+       "      <th>updated</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>count</th>\n",
+       "      <td>15.000000</td>\n",
+       "      <td>681.000000</td>\n",
+       "      <td>15.000000</td>\n",
+       "      <td>681.000000</td>\n",
+       "      <td>681.000000</td>\n",
+       "      <td>1.00</td>\n",
+       "      <td>681.000000</td>\n",
+       "      <td>681.000000</td>\n",
+       "      <td>681.000000</td>\n",
+       "      <td>6.810000e+02</td>\n",
+       "      <td>681.0</td>\n",
+       "      <td>681.0</td>\n",
+       "      <td>6.810000e+02</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>mean</th>\n",
+       "      <td>2.440000</td>\n",
+       "      <td>0.166199</td>\n",
+       "      <td>2.400000</td>\n",
+       "      <td>153.668120</td>\n",
+       "      <td>0.500073</td>\n",
+       "      <td>2.84</td>\n",
+       "      <td>12.618209</td>\n",
+       "      <td>0.151986</td>\n",
+       "      <td>10.970631</td>\n",
+       "      <td>1.538314e+12</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>-480.0</td>\n",
+       "      <td>1.538402e+12</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>std</th>\n",
+       "      <td>0.501142</td>\n",
+       "      <td>0.166228</td>\n",
+       "      <td>4.626013</td>\n",
+       "      <td>68.735302</td>\n",
+       "      <td>0.696710</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>9.866963</td>\n",
+       "      <td>0.084662</td>\n",
+       "      <td>19.607150</td>\n",
+       "      <td>5.965637e+08</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>6.010951e+08</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>min</th>\n",
+       "      <td>2.000000</td>\n",
+       "      <td>0.001000</td>\n",
+       "      <td>1.000000</td>\n",
+       "      <td>29.140000</td>\n",
+       "      <td>-0.500000</td>\n",
+       "      <td>2.84</td>\n",
+       "      <td>3.000000</td>\n",
+       "      <td>0.000500</td>\n",
+       "      <td>0.000000</td>\n",
+       "      <td>1.537247e+12</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>-480.0</td>\n",
+       "      <td>1.537307e+12</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>25%</th>\n",
+       "      <td>2.000000</td>\n",
+       "      <td>0.053000</td>\n",
+       "      <td>1.000000</td>\n",
+       "      <td>97.380000</td>\n",
+       "      <td>-0.100000</td>\n",
+       "      <td>2.84</td>\n",
+       "      <td>6.000000</td>\n",
+       "      <td>0.106900</td>\n",
+       "      <td>0.000000</td>\n",
+       "      <td>1.537854e+12</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>-480.0</td>\n",
+       "      <td>1.537928e+12</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>50%</th>\n",
+       "      <td>2.200000</td>\n",
+       "      <td>0.112000</td>\n",
+       "      <td>1.000000</td>\n",
+       "      <td>149.140000</td>\n",
+       "      <td>0.400000</td>\n",
+       "      <td>2.84</td>\n",
+       "      <td>10.000000</td>\n",
+       "      <td>0.146300</td>\n",
+       "      <td>2.000000</td>\n",
+       "      <td>1.538280e+12</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>-480.0</td>\n",
+       "      <td>1.538428e+12</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>75%</th>\n",
+       "      <td>2.900000</td>\n",
+       "      <td>0.233000</td>\n",
+       "      <td>1.000000</td>\n",
+       "      <td>199.720000</td>\n",
+       "      <td>0.900000</td>\n",
+       "      <td>2.84</td>\n",
+       "      <td>16.000000</td>\n",
+       "      <td>0.187100</td>\n",
+       "      <td>12.000000</td>\n",
+       "      <td>1.538821e+12</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>-480.0</td>\n",
+       "      <td>1.538878e+12</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>max</th>\n",
+       "      <td>3.300000</td>\n",
+       "      <td>1.414000</td>\n",
+       "      <td>19.000000</td>\n",
+       "      <td>355.910000</td>\n",
+       "      <td>2.900000</td>\n",
+       "      <td>2.84</td>\n",
+       "      <td>61.000000</td>\n",
+       "      <td>0.863400</td>\n",
+       "      <td>129.000000</td>\n",
+       "      <td>1.539461e+12</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>-480.0</td>\n",
+       "      <td>1.539483e+12</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "             cdi        dmin       felt         gap         mag   mmi  \\\n",
+       "count  15.000000  681.000000  15.000000  681.000000  681.000000  1.00   \n",
+       "mean    2.440000    0.166199   2.400000  153.668120    0.500073  2.84   \n",
+       "std     0.501142    0.166228   4.626013   68.735302    0.696710   NaN   \n",
+       "min     2.000000    0.001000   1.000000   29.140000   -0.500000  2.84   \n",
+       "25%     2.000000    0.053000   1.000000   97.380000   -0.100000  2.84   \n",
+       "50%     2.200000    0.112000   1.000000  149.140000    0.400000  2.84   \n",
+       "75%     2.900000    0.233000   1.000000  199.720000    0.900000  2.84   \n",
+       "max     3.300000    1.414000  19.000000  355.910000    2.900000  2.84   \n",
+       "\n",
+       "              nst         rms         sig          time  tsunami     tz  \\\n",
+       "count  681.000000  681.000000  681.000000  6.810000e+02    681.0  681.0   \n",
+       "mean    12.618209    0.151986   10.970631  1.538314e+12      0.0 -480.0   \n",
+       "std      9.866963    0.084662   19.607150  5.965637e+08      0.0    0.0   \n",
+       "min      3.000000    0.000500    0.000000  1.537247e+12      0.0 -480.0   \n",
+       "25%      6.000000    0.106900    0.000000  1.537854e+12      0.0 -480.0   \n",
+       "50%     10.000000    0.146300    2.000000  1.538280e+12      0.0 -480.0   \n",
+       "75%     16.000000    0.187100   12.000000  1.538821e+12      0.0 -480.0   \n",
+       "max     61.000000    0.863400  129.000000  1.539461e+12      0.0 -480.0   \n",
+       "\n",
+       "            updated  \n",
+       "count  6.810000e+02  \n",
+       "mean   1.538402e+12  \n",
+       "std    6.010951e+08  \n",
+       "min    1.537307e+12  \n",
+       "25%    1.537928e+12  \n",
+       "50%    1.538428e+12  \n",
+       "75%    1.538878e+12  \n",
+       "max    1.539483e+12  "
+      ]
+     },
+     "execution_count": 65,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df[df.parsed_place == 'Nevada'].describe()\n",
+    "#use describe tool"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "aixbtG2sLQS1"
+   },
+   "source": [
+    "## Chapter 2, Exercise 4"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "SQB0Ho7wZSWE"
+   },
+   "source": [
+    "Add a column indicating whether the earthquake happened in a country or US state that is on the Ring of Fire. Use Alaska, Antarctica (look for Antarctic), Bolivia, California, Canada, Chile, Costa Rica, Ecuador, Fiji, Guatemala, Indonesia, Japan, Kermadec Islands, Mexico (be careful not to select New Mexico), New Zealand, Peru, Philippines, Russia, Taiwan, Tonga, and Washington."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 2,
+     "status": "ok",
+     "timestamp": 1730912065374,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "G1ShxeKDLQZm"
+   },
+   "outputs": [],
+   "source": [
+    "df['ring_of_fire'] = df.parsed_place.str.contains(r'|'.join([\n",
+    "    'Alaska', 'Antarctic', 'Bolivia', 'California', 'Canada',\n",
+    "    'Chile', 'Costa Rica', 'Ecuador', 'Fiji', 'Guatemala',\n",
+    "    'Indonesia', 'Japan', 'Kermadec Islands', '^Mexico',\n",
+    "    'New Zealand', 'Peru', 'Philippines', 'Russia',\n",
+    "    'Taiwan', 'Tonga', 'Washington' \n",
+    "]))\n",
+    "#df adds on file if not already there"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "Wn3PdjvwLQiU"
+   },
+   "source": [
+    "## Chapter 2, Exercise 5"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "R0tPULyCZU1g"
+   },
+   "source": [
+    "Calculate the number of earthquakes in the Ring of Fire locations and the number outside of them."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 2,
+     "status": "ok",
+     "timestamp": 1730912065374,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "FMnEKjxBLeGc"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "ring_of_fire\n",
+      "True     7188\n",
+      "False    2144\n",
+      "Name: count, dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "locations = [\n",
+    "    'Alaska', 'Antarctic', 'Bolivia', 'California', 'Canada', \n",
+    "    'Chile', 'Costa Rica', 'Ecuador', 'Fiji', 'Guatemala', \n",
+    "    'Indonesia', 'Japan', 'Kermadec Islands', '(?<!New )Mexico', \n",
+    "    'New Zealand', 'Peru', 'Philippines', 'Russia', \n",
+    "    'Taiwan', 'Tonga', 'Washington'\n",
+    "]\n",
+    "\n",
+    "pattern = '|'.join(locations)\n",
+    "\n",
+    "df['ring_of_fire'] = df.parsed_place.str.contains(pattern, case=False, na=False)\n",
+    "#counts if fits parameters\n",
+    "print(df.ring_of_fire.value_counts())\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "LzX_YeGMLd8l"
+   },
+   "source": [
+    "## Chapter 2, Exercise 6"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "0y72qXG4ZXfR"
+   },
+   "source": [
+    "Find the tsunami count along the Ring of Fire."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 73,
+   "metadata": {
+    "executionInfo": {
+     "elapsed": 2,
+     "status": "ok",
+     "timestamp": 1730912065374,
+     "user": {
+      "displayName": "Cary J.",
+      "userId": "06440680599972585425"
+     },
+     "user_tz": 360
+    },
+    "id": "oJLCFZ2QLQpH"
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "7188\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(df.ring_of_fire.sum())\n"
+   ]
+  }
+ ],
+ "metadata": {
+  "colab": {
+   "provenance": [
+    {
+     "file_id": "1G4T3WDZYCMbgPK0ACwH7-OkLcYJNdNXr",
+     "timestamp": 1730836441720
+    },
+    {
+     "file_id": "1hr4FI79FUH81MW3-ZOBEl6BqUzUQwIJ7",
+     "timestamp": 1730828072456
+    },
+    {
+     "file_id": "1UeUWtcSKsyLbNgr0aOFlkooieHGrLJDf",
+     "timestamp": 1711414326026
+    }
+   ]
+  },
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.8.20"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 4
+}
